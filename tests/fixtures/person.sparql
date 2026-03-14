@@ -1,0 +1,10 @@
+SELECT ?s ?p ?o
+{% for g in graphs %}
+FROM NAMED {{ g }}
+{% endfor %}
+WHERE {
+  GRAPH ?g {
+    ?s a {{ type }} .
+    ?s ?p ?o .
+  }
+}
